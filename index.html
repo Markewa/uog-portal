@@ -632,14 +632,16 @@ footer a { color: var(--m); }
 
   /* ---------- Состояние ---------- */
   const SEED = window.SEED;
+  /* Подпись данных: если данные в коде изменились, сохранённая в браузере копия сбрасывается автоматически */
+  const SEED_SIG = (function (str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); })(JSON.stringify(SEED));
   const KEY = 'uog-portal-demo';
   const clone = (o) => JSON.parse(JSON.stringify(o));
   let S = null;
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const x = JSON.parse(raw); if (x && x.v === SEED.v) S = x; }
+    if (raw) { const x = JSON.parse(raw); if (x && x.v === SEED.v && x.sig === SEED_SIG) S = x; }
   } catch (e) { /* хранилище недоступно */ }
-  if (!S) S = clone(SEED);
+  if (!S) { S = clone(SEED); S.sig = SEED_SIG; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
 
   const METHODS = SEED.methods;
@@ -966,7 +968,7 @@ footer a { color: var(--m); }
     $('#resetDemo').onclick = (e) => {
       e.preventDefault();
       confirmBox('Сброс данных', 'Все внесённые изменения будут удалены, и данные вернутся к исходному состоянию.', 'Сбросить', () => {
-        S = clone(SEED); save(); go('#/'); render(); toast('Данные восстановлены');
+        S = clone(SEED); S.sig = SEED_SIG; save(); go('#/'); render(); toast('Данные восстановлены');
       }, true);
     };
     $$('.fsb').forEach((b) => { b.onclick = () => { S.zoom = +b.dataset.z; save(); applyZoom(); chrome(path); }; });
