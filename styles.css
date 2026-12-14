@@ -1,5 +1,5 @@
 :root {
-  --c: #1f4e79; --c2: #163b5e; --c-l: #e8eef5;
+  --c: #0078c0; --c2: #005f99; --c-l: #e6f2fa; --ink: #1d2226; --ink2: #2c343a;
   --bg: #f2f4f7; --line: #d6dce3; --line2: #e7ebf0;
   --t: #1c2530; --m: #5d6976;
   --ok: #2e7d32; --ok-l: #e7f3e8;
@@ -26,7 +26,8 @@ a:hover { color: var(--c2); }
 .header { background: #fff; border-bottom: 1px solid var(--line); }
 .header .wrap { display: flex; align-items: center; min-height: 66px; gap: 24px; }
 .logo { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--t); }
-.logo-mark { width: 42px; height: 42px; display: block; flex: none; }
+.logo-img { height: 60px; width: auto; display: block; flex: none; }
+.logo-sep { width: 1px; align-self: stretch; margin: 6px 4px; background: var(--line); }
 .logo-t b { display: block; font-size: 17px; }
 .logo-t span { font-size: 12px; color: var(--m); }
 .user { margin-left: auto; text-align: right; font-size: 13px; }
@@ -34,7 +35,7 @@ a:hover { color: var(--c2); }
 .nav .wrap { display: flex; gap: 2px; overflow-x: auto; }
 .nav a { color: #fff; text-decoration: none; padding: 10px 14px; display: block; font-size: 13.5px; white-space: nowrap; }
 .nav a:hover { background: var(--c2); color: #fff; }
-.nav a.on { background: var(--c2); box-shadow: inset 0 -3px 0 #9fc3e6; }
+.nav a.on { background: var(--c2); box-shadow: inset 0 -3px 0 #8cc8ee; }
 .subnav { background: #fff; border-bottom: 1px solid var(--line); }
 .subnav .wrap { display: flex; align-items: center; overflow-x: auto; }
 .subnav .lbl { font-size: 11.5px; color: var(--m); margin-right: 10px; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
@@ -89,7 +90,7 @@ input[type=text], input[type=number], input[type=date], input[type=email], input
   font: inherit; font-size: 13.5px; padding: 6px 8px; border: 1px solid #b9c3cd; border-radius: 3px; background: #fff; width: 100%;
 }
 textarea { min-height: 90px; resize: vertical; }
-input:focus, select:focus, textarea:focus { outline: 2px solid #9fc3e6; border-color: var(--c); }
+input:focus, select:focus, textarea:focus { outline: 2px solid #8cc8ee; border-color: var(--c); }
 input[type=file] { font-size: 13px; }
 .chk { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; font-size: 13.5px; }
 .chk input { margin-top: 3px; }
@@ -217,7 +218,8 @@ footer a { color: var(--m); }
   .topbar .wrap { gap: 6px 12px; padding-top: 4px; padding-bottom: 4px; }
   .topbar .fs, .demo-tag { display: none; }
   .header .wrap { min-height: 56px; gap: 10px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
-  .logo-mark { width: 36px; height: 36px; }
+  .logo-img { height: 42px; }
+  .logo-sep { margin: 4px 2px; }
   .logo-t b { font-size: 15px; }
   .logo-t span { display: none; }
   .user { font-size: 12px; }
@@ -288,7 +290,7 @@ footer a { color: var(--m); }
 .bell-h a { font-weight: 400; font-size: 12px; }
 .bell-i { display: block; padding: 9px 12px 9px 14px; border-bottom: 1px solid var(--line2); color: var(--t); text-decoration: none; font-size: 13px; border-left: 3px solid transparent; }
 .bell-i:hover { background: #f7f9fb; color: var(--t); }
-.bell-i.unread { background: #f5f8fc; font-weight: 600; }
+.bell-i.unread { background: #f1f8fd; font-weight: 600; }
 .bell-i.unread { border-left-color: var(--c); }
 /* Страницы и сортировка */
 .pager { display: flex; gap: 4px; justify-content: center; padding: 12px; flex-wrap: wrap; }
@@ -332,11 +334,11 @@ footer a { color: var(--m); }
 }
 
 /* ---- Статусы: тоны без ярких цветов ---- */
-.badge.t-act { background: #e9eff5; color: #1f4e79; border-color: #c5d4e3; }
-.badge.t-wait { background: #fff; color: #1f4e79; border-color: #1f4e79; }
+.badge.t-act { background: #e6f2fa; color: #005f99; border-color: #b5d7ee; }
+.badge.t-wait { background: #fff; color: #005f99; border-color: #005f99; }
 .badge.t-done { background: #f1f3f5; color: #4f5b67; border-color: #d6dce3; }
 .badge.t-off { background: transparent; color: #8a95a1; border: 1px dashed #c3cbd3; }
-.badge.t-win { background: #1f4e79; color: #fff; border-color: #1f4e79; }
+.badge.t-win { background: #005f99; color: #fff; border-color: #005f99; }
 
 /* ---- Главная ---- */
 .hero2 { display: grid; grid-template-columns: minmax(0, 1fr) 360px; background: #fff; border: 1px solid var(--line); margin-bottom: 16px; }
@@ -360,7 +362,7 @@ footer a { color: var(--m); }
 
 /* ---- Таблица рассмотрения заявок ---- */
 .tags { display: flex; gap: 4px; margin: 4px 0; flex-wrap: wrap; }
-.tag { font-size: 11px; padding: 0 6px; border: 1px solid #c5d4e3; color: #1f4e79; background: #f3f6fa; border-radius: 2px; line-height: 17px; }
+.tag { font-size: 11px; padding: 0 6px; border: 1px solid #b5d7ee; color: #005f99; background: #eef6fc; border-radius: 2px; line-height: 17px; }
 .act-col { display: flex; flex-direction: column; gap: 6px; min-width: 110px; }
 .act-col .btn { text-align: center; }
 .act-col .btn.on { background: var(--c); border-color: var(--c); color: #fff; }
@@ -400,3 +402,20 @@ footer a { color: var(--m); }
   .grid2 > aside { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .grid2 > aside .panel { margin-bottom: 0; }
 }
+
+/* ---- Фирменный стиль Ural Oil & Gas: синий #0078C0 и графит ---- */
+.header .wrap { min-height: 76px; }
+.logo { gap: 14px; }
+.logo-t b { font-size: 18px; letter-spacing: .1px; }
+.nav { background: var(--ink); }
+.nav a:hover { background: var(--ink2); }
+.nav a.on { background: var(--ink2); box-shadow: inset 0 -3px 0 var(--c); }
+.btn.primary { background: var(--c); border-color: var(--c); }
+.btn.primary:hover { background: var(--c2); border-color: var(--c2); }
+.badge.t-act { background: #e6f2fa; color: #005f99; border-color: #b5d7ee; }
+.badge.t-wait { background: #fff; color: #005f99; border-color: #0078c0; }
+.badge.t-win { background: #0078c0; color: #fff; border-color: #0078c0; }
+.seg b { background: var(--ink); }
+.subnav a.on { border-color: var(--c); color: var(--c2); }
+.h2-main { border-left-color: var(--c); }
+.dl-date b { color: var(--c2); }
